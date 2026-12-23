@@ -89,7 +89,7 @@
     "@types/react-dom": "^19",
     "@types/ws": "^8.5.14",
     "@vitejs/plugin-react": "^5.1.2",
-    "baseline-browser-mapping": "^2.10.16",
+    "baseline-browser-mapping": "^2.11.46",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
     "jsdom": "^27.3.0",
