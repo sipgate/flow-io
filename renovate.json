@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>sipgate/renovate-config"
+  ],
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "ignoreUnstable": true,
+  "npmrcMerge": true,
+  "automergeSchedule": ["after 6pm and before 10pm every weekday"],
+  "packageRules": [
+    {
+      "description": "CI does not start the Compose stack, so image updates there would be merged untested",
+      "matchManagers": ["docker-compose"],
+      "enabled": false
+    },
+    {
+      "description": "Track-downgrade guard: when current is beta-track, do not propose alpha-track upgrades (Maven order: alpha < beta < M < rc < release)",
+      "matchCurrentVersion": "/[-.](beta|b\\d)/i",
+      "allowedVersions": "!/[-.](alpha|a\\d)/i"
+    },
+    {
+      "description": "Track-downgrade guard: when current is milestone-track (M\\d), do not propose alpha- or beta-track upgrades",
+      "matchCurrentVersion": "/[-.]M\\d/",
+      "allowedVersions": "!/[-.](alpha|a\\d|beta|b\\d)/i"
+    },
+    {
+      "description": "Track-downgrade guard: when current is rc-track, do not propose alpha-, beta-, or milestone-track upgrades",
+      "matchCurrentVersion": "/[-.](rc|cr)/i",
+      "allowedVersions": "!/[-.](alpha|a\\d|beta|b\\d|M\\d)/i"
+    }
+  ]
+}

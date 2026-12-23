@@ -266,6 +266,12 @@ docs: update README with deployment instructions
 5. Update CLAUDE.md if patterns change
 6. Update README.md if setup changes
 
+#### Dependency updates (Renovate)
+
+Renovate merges its PRs, including major updates, automatically in its evening merge window once CI is green. CI also builds the Docker image and checks that it starts. Updates for `docker-compose.yml` are disabled because CI does not start that stack. Failed CI runs of Renovate PRs are posted to Slack (`#q-fighters-renovate`) via the repository secret `SLACK_RENOVATE_WEBHOOK_URL`.
+
+`package-lock.json` intentionally contains no `resolved` URLs (see `.npmrc`): Renovate resolves packages through an internal registry that GitHub-hosted runners and external contributors cannot reach.
+
 ### 10. Documentation Updates
 
 #### When to Update CLAUDE.md
